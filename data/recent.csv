@@ -1,7 +1,4 @@
 Division,date,home,away,hg,ag,hth,hta
-F1,2026-08-30,Paris FC,OGC Nice,3,0,1,0
-F1,2026-08-30,Stade Rennais FC 1901,Le Mans FC,3,2,2,1
-F1,2026-08-30,AS Monaco FC,Olympique de Marseille,2,0,1,0
 F1,2026-09-03,Toulouse FC,Lille OSC,0,1,0,0
 F1,2026-09-04,Olympique Lyonnais,AJ Auxerre,3,1,2,1
 F1,2026-09-04,Paris Saint-Germain FC,AS Monaco FC,1,2,1,0
@@ -84,10 +81,11 @@ F1,2026-11-22,Paris FC,Angers SCO,4,0,0,0
 F1,2026-11-22,FC Lorient,Stade Rennais FC 1901,1,1,1,1
 F1,2026-11-22,Olympique de Marseille,Le Mans FC,2,3,2,0
 F1,2026-11-27,Stade Brestois 29,Paris FC,1,0,1,0
-E0,2026-08-30,Sunderland AFC,Fulham FC,1,0,0,0
-E0,2026-08-30,Chelsea FC,Brighton & Hove Albion FC,4,3,3,1
-E0,2026-08-30,Leeds United FC,Brentford FC,1,1,0,1
-E0,2026-08-30,Manchester United FC,Ipswich Town FC,5,2,1,1
+F1,2026-11-28,Angers SCO,Racing Club de Lens,2,5,1,1
+F1,2026-11-28,Le Mans FC,Lille OSC,2,1,1,0
+F1,2026-11-28,OGC Nice,ES Troyes AC,4,1,2,1
+F1,2026-11-28,Le Havre AC,RC Strasbourg Alsace,1,3,0,1
+F1,2026-11-28,Paris Saint-Germain FC,FC Lorient,2,0,1,0
 E0,2026-08-31,Aston Villa FC,Arsenal FC,0,1,0,0
 E0,2026-09-04,Ipswich Town FC,Liverpool FC,0,2,0,2
 E0,2026-09-05,Newcastle United FC,AFC Bournemouth,2,2,1,2
@@ -180,9 +178,10 @@ E0,2026-11-22,Hull City AFC,Brighton & Hove Albion FC,2,0,0,0
 E0,2026-11-22,Liverpool FC,Manchester United FC,4,0,2,0
 E0,2026-11-23,Brentford FC,Everton FC,4,0,2,0
 E0,2026-11-27,Nottingham Forest FC,Chelsea FC,3,2,1,0
-SP1,2026-08-30,Real Madrid CF,Málaga CF,4,0,3,0
-SP1,2026-08-30,RC Deportivo La Coruña,Valencia CF,3,1,2,1
-SP1,2026-08-30,RC Celta de Vigo,Athletic Club,0,2,0,2
+E0,2026-11-28,Leeds United FC,Coventry City FC,3,0,2,0
+E0,2026-11-28,Manchester United FC,Brentford FC,0,4,0,2
+E0,2026-11-28,Ipswich Town FC,Aston Villa FC,2,2,1,2
+E0,2026-11-29,Everton FC,Liverpool FC,1,1,1,1
 SP1,2026-08-31,CA Osasuna,Getafe CF,1,0,1,0
 SP1,2026-08-31,FC Barcelona,Rayo Vallecano de Madrid,5,2,2,1
 SP1,2026-09-03,Real Sociedad de Fútbol,RC Celta de Vigo,0,0,0,0
@@ -285,8 +284,10 @@ SP1,2026-11-22,CA Osasuna,Málaga CF,1,0,1,0
 SP1,2026-11-22,Getafe CF,Club Atlético de Madrid,0,3,0,2
 SP1,2026-11-23,Levante UD,Elche CF,1,1,0,0
 SP1,2026-11-27,Levante UD,Real Racing Club de Santander,1,3,1,0
-D1,2026-08-30,SC Freiburg,SV Werder Bremen,4,1,2,0
-D1,2026-08-30,FC Augsburg,FC Schalke 04,3,0,1,0
+SP1,2026-11-28,Real Betis Balompié,Rayo Vallecano de Madrid,0,1,0,0
+SP1,2026-11-28,Málaga CF,Athletic Club,3,4,1,4
+SP1,2026-11-28,Elche CF,Club Atlético de Madrid,2,3,1,3
+SP1,2026-11-28,Real Madrid CF,Deportivo Alavés,1,2,0,1
 D1,2026-09-04,VfB Stuttgart,1. FC Köln,4,1,1,0
 D1,2026-09-05,SV Werder Bremen,RB Leipzig,3,1,1,0
 D1,2026-09-05,TSG 1899 Hoffenheim,Borussia Dortmund,2,3,1,0
@@ -369,9 +370,11 @@ D1,2026-11-21,FC Schalke 04,VfB Stuttgart,0,0,0,0
 D1,2026-11-22,FC Augsburg,1. FSV Mainz 05,3,1,2,0
 D1,2026-11-22,SV Werder Bremen,Hamburger SV,4,0,0,0
 D1,2026-11-27,SV Werder Bremen,Borussia Mönchengladbach,3,3,1,1
-I1,2026-08-30,SSC Napoli,Como 1907,1,2,1,2
-I1,2026-08-30,SS Lazio,Genoa CFC,1,0,1,0
-I1,2026-08-30,Cagliari Calcio,FC Internazionale Milano,0,1,0,1
+D1,2026-11-28,1. FC Köln,SV 07 Elversberg,5,0,3,0
+D1,2026-11-28,1. FSV Mainz 05,1. FC Union Berlin,2,1,0,1
+D1,2026-11-28,SC Paderborn 07,FC Schalke 04,8,1,3,0
+D1,2026-11-28,Hamburger SV,FC Bayern München,0,0,0,0
+D1,2026-11-28,VfB Stuttgart,Eintracht Frankfurt,2,2,1,1
 I1,2026-08-31,US Lecce,AS Roma,0,4,0,3
 I1,2026-08-31,Atalanta BC,Bologna FC 1909,1,0,0,0
 I1,2026-09-04,Genoa CFC,Como 1907,1,4,1,3
@@ -475,9 +478,10 @@ I1,2026-11-22,AC Milan,Frosinone Calcio,5,1,2,1
 I1,2026-11-22,Atalanta BC,FC Internazionale Milano,4,4,1,2
 I1,2026-11-23,AC Monza,ACF Fiorentina,3,0,1,0
 I1,2026-11-27,Venezia FC,Bologna FC 1909,0,0,0,0
-P1,2026-08-30,CD Nacional,CF Estrela da Amadora,2,3,1,1
-P1,2026-08-30,Casa Pia AC,Moreirense FC,0,1,0,1
-P1,2026-08-30,FC Famalicão,Gil Vicente FC,0,0,0,0
+I1,2026-11-28,Frosinone Calcio,Parma Calcio 1913,3,0,0,0
+I1,2026-11-28,Torino FC,SS Lazio,1,2,0,2
+I1,2026-11-28,FC Internazionale Milano,Genoa CFC,4,0,3,0
+I1,2026-11-29,Udinese Calcio,ACF Fiorentina,1,0,1,0
 P1,2026-08-31,Sport Lisboa e Benfica,GD Estoril Praia,2,1,1,0
 P1,2026-08-31,Sporting Clube de Braga,Vitória SC,1,0,0,0
 P1,2026-09-04,FC Porto,Moreirense FC,2,1,1,1
@@ -546,11 +550,10 @@ P1,2026-11-08,Vitória SC,FC Porto,1,2,0,1
 P1,2026-11-08,Rio Ave FC,Sporting Clube de Braga,0,1,0,0
 P1,2026-11-08,CF Estrela da Amadora,Sport Lisboa e Benfica,2,3,0,1
 P1,2026-11-27,CS Marítimo,CD Nacional,1,2,0,1
-N1,2026-08-30,FC Utrecht,PSV,1,6,1,2
-N1,2026-08-30,Willem II Tilburg,SC Heerenveen,2,2,0,0
-N1,2026-08-30,Feyenoord Rotterdam,ADO Den Haag,2,2,0,1
-N1,2026-08-30,Telstar 1963,AFC Ajax,0,4,0,1
-N1,2026-08-30,SC Cambuur-Leeuwarden,FC Twente '65,1,4,0,2
+P1,2026-11-28,Moreirense FC,CD Santa Clara,0,2,0,1
+P1,2026-11-28,FC Arouca,Rio Ave FC,0,0,0,0
+P1,2026-11-28,Académico de Viseu FC,FC Alverca,1,2,0,1
+P1,2026-11-28,Vitória SC,CF Estrela da Amadora,1,1,1,1
 N1,2026-09-04,Sparta Rotterdam,PEC Zwolle,2,2,1,1
 N1,2026-09-05,NEC,Feyenoord Rotterdam,1,3,0,0
 N1,2026-09-05,AFC Ajax,PSV,1,3,1,2
@@ -636,6 +639,9 @@ N1,2026-11-22,Sparta Rotterdam,AZ,1,5,1,1
 N1,2026-11-22,AFC Ajax,ADO Den Haag,3,0,3,0
 N1,2026-11-22,Go Ahead Eagles,Fortuna Sittard,0,1,0,0
 N1,2026-11-27,FC Groningen,Willem II Tilburg,1,1,0,1
+N1,2026-11-28,SBV Excelsior,Telstar 1963,1,0,0,0
+N1,2026-11-28,PSV,Go Ahead Eagles,4,0,2,0
+N1,2026-11-28,SC Cambuur-Leeuwarden,Sparta Rotterdam,2,2,1,0
 E1,2026-09-01,Birmingham City FC,Southampton FC,1,1,0,1
 E1,2026-09-19,Burnley FC,Derby County FC,1,1,1,0
 E1,2026-10-10,Swansea City AFC,Norwich City FC,2,1,0,1
@@ -714,3 +720,14 @@ E1,2026-11-25,Bolton Wanderers FC,West Bromwich Albion FC,1,3,0,1
 E1,2026-11-25,Burnley FC,Birmingham City FC,0,2,0,1
 E1,2026-11-25,Stoke City FC,Millwall FC,2,1,2,0
 E1,2026-11-27,Southampton FC,Middlesbrough FC,2,0,0,0
+E1,2026-11-28,Blackburn Rovers FC,Charlton Athletic FC,1,0,0,0
+E1,2026-11-28,Lincoln City FC,Wolverhampton Wanderers FC,0,0,0,0
+E1,2026-11-28,Preston North End FC,Norwich City FC,1,1,0,0
+E1,2026-11-28,Wrexham AFC,Portsmouth FC,1,0,1,0
+E1,2026-11-28,Queens Park Rangers FC,Sheffield United FC,1,1,0,1
+E1,2026-11-28,Millwall FC,Burnley FC,0,1,0,0
+E1,2026-11-28,Birmingham City FC,Bolton Wanderers FC,2,4,1,1
+E1,2026-11-28,Derby County FC,Watford FC,0,0,0,0
+E1,2026-11-28,West Ham United FC,Stoke City FC,1,0,0,0
+E1,2026-11-28,West Bromwich Albion FC,Bristol City FC,1,0,0,0
+E1,2026-11-29,Swansea City AFC,Cardiff City FC,3,0,1,0
