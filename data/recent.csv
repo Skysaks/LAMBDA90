@@ -1,5 +1,4 @@
 Division,date,home,away,hg,ag,hth,hta
-F1,2026-09-03,Toulouse FC,Lille OSC,0,1,0,0
 F1,2026-09-04,Olympique Lyonnais,AJ Auxerre,3,1,2,1
 F1,2026-09-04,Paris Saint-Germain FC,AS Monaco FC,1,2,1,0
 F1,2026-09-05,Racing Club de Lens,FC Lorient,0,1,0,0
@@ -190,7 +189,6 @@ E0,2026-11-29,Sunderland AFC,Tottenham Hotspur FC,0,2,0,1
 E0,2026-11-29,Crystal Palace FC,Hull City AFC,2,3,0,1
 E0,2026-11-29,Arsenal FC,Manchester City FC,2,2,1,1
 E0,2026-12-01,Coventry City FC,Ipswich Town FC,2,0,1,0
-SP1,2026-09-03,Real Sociedad de Fútbol,RC Celta de Vigo,0,0,0,0
 SP1,2026-09-04,Real Betis Balompié,Real Madrid CF,1,0,0,0
 SP1,2026-09-05,Athletic Club,Club Atlético de Madrid,3,0,0,0
 SP1,2026-09-05,Rayo Vallecano de Madrid,Real Racing Club de Santander,3,2,2,2
@@ -299,6 +297,8 @@ SP1,2026-11-29,RC Deportivo La Coruña,FC Barcelona,1,5,1,2
 SP1,2026-11-29,RC Celta de Vigo,Villarreal CF,1,2,1,1
 SP1,2026-11-29,Real Sociedad de Fútbol,Sevilla FC,2,4,0,2
 SP1,2026-11-30,RCD Espanyol de Barcelona,Getafe CF,0,0,0,0
+SP1,2026-12-02,Real Sociedad de Fútbol,Real Madrid CF,0,4,0,0
+SP1,2026-12-02,FC Barcelona,Club Atlético de Madrid,2,1,1,0
 D1,2026-09-04,VfB Stuttgart,1. FC Köln,4,1,1,0
 D1,2026-09-05,SV Werder Bremen,RB Leipzig,3,1,1,0
 D1,2026-09-05,TSG 1899 Hoffenheim,Borussia Dortmund,2,3,1,0
