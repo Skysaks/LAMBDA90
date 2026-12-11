@@ -1,5 +1,4 @@
 Division,date,home,away,hg,ag,hth,hta
-F1,2026-09-11,Stade Rennais FC 1901,Olympique de Marseille,1,0,0,0
 F1,2026-09-12,RC Strasbourg Alsace,AS Monaco FC,1,1,0,0
 F1,2026-09-12,FC Lorient,Toulouse FC,2,2,2,0
 F1,2026-09-12,AJ Auxerre,OGC Nice,1,0,0,0
@@ -89,6 +88,7 @@ F1,2026-12-05,Paris FC,Le Mans FC,0,0,0,0
 F1,2026-12-06,ES Troyes AC,Olympique Lyonnais,1,2,0,1
 F1,2026-12-06,Stade Rennais FC 1901,Stade Brestois 29,4,3,2,1
 F1,2026-12-06,Olympique de Marseille,OGC Nice,1,0,0,0
+F1,2026-12-11,AJ Auxerre,Toulouse FC,1,1,0,0
 E0,2026-09-12,Crystal Palace FC,Ipswich Town FC,2,3,1,2
 E0,2026-09-12,Liverpool FC,Fulham FC,0,0,0,0
 E0,2026-09-12,Aston Villa FC,Nottingham Forest FC,1,2,0,0
@@ -199,7 +199,6 @@ E0,2026-12-05,Brentford FC,Manchester City FC,1,1,0,1
 E0,2026-12-06,Newcastle United FC,Sunderland AFC,0,1,0,1
 E0,2026-12-06,Everton FC,Fulham FC,2,2,1,1
 E0,2026-12-06,Tottenham Hotspur FC,Arsenal FC,1,1,1,0
-SP1,2026-09-11,Sevilla FC,Valencia CF,1,0,0,0
 SP1,2026-09-12,Real Racing Club de Santander,Deportivo Alavés,2,1,1,1
 SP1,2026-09-12,CA Osasuna,RCD Espanyol de Barcelona,0,2,0,2
 SP1,2026-09-12,Athletic Club,Elche CF,1,1,0,0
@@ -310,7 +309,6 @@ SP1,2026-12-06,Getafe CF,Valencia CF,0,3,0,0
 SP1,2026-12-06,Club Atlético de Madrid,Real Betis Balompié,5,6,2,1
 SP1,2026-12-07,Sevilla FC,Málaga CF,6,1,2,1
 SP1,2026-12-09,Rayo Vallecano de Madrid,Athletic Club,0,5,0,2
-D1,2026-09-11,1. FC Union Berlin,FC Schalke 04,1,3,0,1
 D1,2026-09-12,TSG 1899 Hoffenheim,VfB Stuttgart,2,1,1,0
 D1,2026-09-12,Borussia Dortmund,SC Paderborn 07,3,0,1,0
 D1,2026-09-12,FC Augsburg,Bayer 04 Leverkusen,2,2,0,1
@@ -400,7 +398,7 @@ D1,2026-12-05,FC Augsburg,1. FC Köln,2,0,0,0
 D1,2026-12-05,Eintracht Frankfurt,SV Werder Bremen,2,1,1,1
 D1,2026-12-06,FC Schalke 04,Borussia Dortmund,0,1,0,1
 D1,2026-12-06,SV 07 Elversberg,VfB Stuttgart,5,2,3,0
-I1,2026-09-11,Venezia FC,ACF Fiorentina,2,4,1,2
+D1,2026-12-11,Hamburger SV,FC Schalke 04,1,3,0,3
 I1,2026-09-12,Genoa CFC,Frosinone Calcio,1,1,0,1
 I1,2026-09-12,SS Lazio,AC Milan,2,2,2,0
 I1,2026-09-12,Atalanta BC,Cagliari Calcio,1,2,1,1
@@ -582,7 +580,6 @@ P1,2026-12-06,Rio Ave FC,Casa Pia AC,2,2,2,1
 P1,2026-12-06,GD Estoril Praia,Vitória SC,0,0,0,0
 P1,2026-12-06,FC Famalicão,Académico de Viseu FC,3,1,1,0
 P1,2026-12-07,FC Alverca,Moreirense FC,4,2,2,0
-N1,2026-09-11,AZ,Willem II Tilburg,1,1,1,0
 N1,2026-09-12,FC Twente '65,ADO Den Haag,2,0,0,0
 N1,2026-09-12,Go Ahead Eagles,FC Groningen,1,1,0,1
 N1,2026-09-12,Fortuna Sittard,AFC Ajax,1,5,0,1
