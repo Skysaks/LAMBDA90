@@ -4,6 +4,8 @@ Plateforme indépendante de probabilités football pour les fans et les parieurs
 
 > © 2026 Florian Iglesias — Tous droits réservés. Dépôt public à titre de portfolio : aucune licence n'est concédée. Voir [LICENSE](LICENSE).
 
+![Lambda 90 sur ordinateur et téléphone](docs/captures/carte-sociale.png)
+
 Principe : chaque chiffre affiché est mesuré hors échantillon, et la plateforme dit quand le marché a raison contre elle. Le moteur, ses tests et leurs résultats sont détaillés dans [MOTEUR.md](MOTEUR.md).
 
 ## Ce que contient la page
