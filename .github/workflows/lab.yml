@@ -19,9 +19,10 @@ jobs:
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: "3.12" }
-      - run: pip install numpy pandas scipy scikit-learn statsmodels
+      - run: pip install --require-hashes -r requirements.txt
       - name: Collecte déjà complète ?
         id: done
         run: |
@@ -41,8 +42,9 @@ jobs:
         run: ./mk.sh
       - name: Publier dans le dépôt
         if: steps.done.outputs.skip != '1'
+        env: { GH_TOKEN: "${{ github.token }}" }   # jeton exposé à cette seule étape
         run: |
           git config user.name "lambda90-bot"; git config user.email "bot@users.noreply.github.com"
           for f in out/lab_api.json data/af_cache data/closing.csv lambda-90.html; do [ -e "$f" ] && git add "$f"; done
           git commit -m "Labo API $(date -u +%FT%H:%M)" || echo "rien à publier"
-          git pull --rebase --autostash && git push
+          git pull --rebase --autostash origin main && git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main

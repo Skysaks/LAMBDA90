@@ -22,6 +22,9 @@ l'hébergeur de la page.
 
 - **Aucune clé d'API dans le dépôt** : les clés vivent uniquement dans les secrets GitHub Actions ;
   les workflows les lisent par variable d'environnement.
+- **Dépendances Python figées avec empreintes** (`requirements.txt`) : un paquet modifié est refusé à l'installation.
+- **Jeton d'écriture limité à l'étape de publication** : le code tiers des autres étapes n'y a pas accès.
+- **Politique de sécurité (CSP)** sur la page hébergée : seules les sources nécessaires sont permises.
 - **Commits du robot sous une identité dédiée** (`lambda90-bot`, adresse `noreply` de GitHub).
 - **Page publiée non indexée** (`robots.txt`, en-têtes `_headers` sur l'hébergement).
 - **Aucune prise de pari** : la page publie des probabilités et des calculs, elle ne transmet aucun ordre
