@@ -1,14 +1,15 @@
 """Picks du jour, figés chaque matin puis réglés avec les résultats : le registre public honnête de Lambda 90.
 - Top Picks (6 à 8) : la sélection la plus probable de chaque match du jour (vraie cote ≥ 1,25 chez mes bookmakers), probabilité
-  = marché Pinnacle sans marge (Shin). Labo 13 : y mêler 5, 10 ou 20 % de modèle dégrade le RPS sur 2024-25 comme sur 2025-26. On garde aussi le pick « résultat » (1N2) et « double chance ».
+  = marché Pinnacle sans marge (Shin), ou Bet365 sans marge quand Pinnacle manque (voir reference()). Labo 13 : y mêler 5, 10 ou 20 % de modèle dégrade le RPS sur 2024-25 comme sur 2025-26. On garde aussi le pick « résultat » (1N2) et « double chance ».
 - Hot Picks : prix de mes bookmakers proche ou au-dessus du prix juste Pinnacle, modèle d'accord, ou cote en retard sur un mouvement Pinnacle.
 - Cold Games : matchs à éviter (issues trop serrées, modèle et marché en désaccord, marché qui a bougé fort, marge élevée chez mes bookmakers).
-Entrées : out/engine3_out.json, out/feed_odds.json, data/recent.csv. Sortie : data/daily_picks.json (90 derniers jours).
+Entrées : out/engine3_out.json, out/feed_odds.json, data/recent.csv. Sortie : data/daily_picks.json (tous les jours qui ont des picks, sans limite de durée ; les jours vides sont oubliés après 90 jours).
 Usage : python pipeline/daily_picks.py .  [--force]
 """
 import json, math, sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).parent)); from names import best_pair
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else Path(".")
 FORCE = "--force" in sys.argv
@@ -19,7 +20,7 @@ DIV = {"fr.1": "F1", "en.1": "E0", "es.1": "SP1", "de.1": "D1", "it.1": "I1", "p
 MY = {"bet365": "Bet365", "winamax_fr": "Winamax (FR)", "betclic_fr": "Betclic (FR)", "unibet_fr": "Unibet (FR)"}
 # Cotes du jour (The Odds API, chaque matin). Bet365 vient d'un fichier mis à jour deux fois par semaine : jamais utilisé seul pour juger un prix.
 FRESH = {k: v for k, v in MY.items() if k != "bet365"}
-PARIS = timezone(timedelta(hours=2))  # heure d'été ; l'écart d'une heure en hiver ne change pas la journée de match
+PARIS = ZoneInfo("Europe/Paris")
 
 def shin(odds):
     q = [1 / o for o in odds]; S = sum(q); lo, hi = 0.0, 0.4
@@ -68,6 +69,16 @@ def fair_of(o):
     if o.get("O25", 0) > 1 and o.get("U25", 0) > 1: r["O25"], r["U25"] = shin([o["O25"], o["U25"]])
     return r
 
+def reference(B):
+    """Marché de référence d'un match : Pinnacle, sinon Bet365, les deux sans marge.
+    football-data.co.uk ne fournit plus Pinnacle : sans secours, le registre est resté vide du 26 octobre au 24 décembre 2026.
+    Mesuré sur 4 373 matchs (août 2024 à janvier 2026, data/closing.csv) : Bet365 fait +0,13 ‰ de RPS face à Pinnacle
+    (IC 95 % : -0,02 à +0,28 ‰), favori juste 52,7 % contre 52,8 %. La source utilisée est écrite dans chaque pick (ref)."""
+    for key, title in (("pinnacle", "Pinnacle"), ("bet365", "Bet365")):
+        fair = fair_of(B.get(key))
+        if fair: return fair, key, title
+    return None, None, None
+
 def steam(e, k):
     """Variation de la probabilité Pinnacle sans marge entre le premier et le dernier relevé, et cote de mes bookmakers au premier relevé."""
     H = e.get("history") or []
@@ -90,7 +101,7 @@ def candidates(now):
         cands = [(i, f["home"], f["away"]) for i, f in enumerate(E) if f["league"] == lg and abs((datetime.fromisoformat(f["date"]) - datetime.fromisoformat(day)).days) <= 1]
         k = best_pair(e["home_team"], e["away_team"], cands)
         if k is None: continue
-        f = E[k]; B = book_odds(e, now); fair = fair_of(B.get("pinnacle"))
+        f = E[k]; B = book_odds(e, now); fair, rkey, ref = reference(B)
         if not fair: continue
         pmod = model_probs(f); pr = {s: (1 - MODEL_W) * fair[s] + MODEL_W * pmod[s] for s in fair}
         best, bestfr = {}, {}
@@ -103,14 +114,14 @@ def candidates(now):
         marg = sum(sum(1 / b[x] for x in "HDA") - 1 for b in fr) / len(fr) if fr else None
         dc = {"1N": pr["H"] + pr["D"], "N2": pr["D"] + pr["A"], "12": pr["H"] + pr["A"]}
         band = f.get("band"); bw = max(b[1] - b[0] for b in band) if band else None
-        rows.append(dict(f=f, e=e, B=B, kick=kick, key=f"{f['league']}|{f['date']}|{f['home']}|{f['away']}", fair=fair, pmod=pmod, pr=pr, best=best, bestfr=bestfr, marg=marg, dc=dc, bw=bw))
+        rows.append(dict(f=f, e=e, B=B, rkey=rkey, ref=ref, kick=kick, key=f"{f['league']}|{f['date']}|{f['home']}|{f['away']}", fair=fair, pmod=pmod, pr=pr, best=best, bestfr=bestfr, marg=marg, dc=dc, bw=bw))
     return rows
 
 def pick_of(r):
     opts = [(r["pr"][s], s) for s in r["best"] if r["best"][s][0] >= 1.25]
     if not opts: return None
     p, s = max(opts); o, bk = r["best"][s]; ofr, bfr = r["bestfr"].get(s, (None, None))
-    return dict(sel=s, p=round(p, 4), pm=round(r["fair"][s], 4), pmod=round(r["pmod"][s], 4), o=o, book=bk, ev=round(r["fair"][s] * o - 1, 4), ofr=ofr, bookfr=bfr)
+    return dict(sel=s, ref=r["ref"], p=round(p, 4), pm=round(r["fair"][s], 4), pmod=round(r["pmod"][s], 4), o=o, book=bk, ev=round(r["fair"][s] * o - 1, 4), ofr=ofr, bookfr=bfr)
 
 def build_combos(top, rowmap):
     """Combinés du jour à partir des Top Picks (matchs différents, supposés indépendants) : le plus probable dans chaque fourchette de cote,
@@ -173,7 +184,7 @@ CAT_SELS = {"dc": ("1N", "N2"), "dnb": ("DNBH", "DNBA"), "o15": ("O15",), "o25":
 SELFN = {"1N": lambda i, j: i >= j, "N2": lambda i, j: i <= j, "O15": lambda i, j: i + j > 1, "O25": lambda i, j: i + j > 2, "U25": lambda i, j: i + j < 3,
          "U35": lambda i, j: i + j < 4, "BY": lambda i, j: i > 0 and j > 0, "BN": lambda i, j: i == 0 or j == 0}
 def market_probs(r):
-    pin = r["B"].get("pinnacle", {}); pO = None
+    pin = r["B"].get(r["rkey"], {}); pO = None
     if pin.get("O25", 0) > 1 and pin.get("U25", 0) > 1: pO = shin([pin["O25"], pin["U25"]])[0]
     M = score_matrix(r["f"], r["fair"], pO); n = len(M)
     P = {s: sum(M[i][j] for i in range(n) for j in range(n) if fn(i, j)) for s, fn in SELFN.items()}
@@ -275,8 +286,13 @@ def main():
         try: L[day] = build_day(now)
         except FileNotFoundError as e: print("données absentes :", e)
     n = settle(L, now)
-    L = {k: L[k] for k in sorted(L)[-90:]}
+    recents = set(sorted(L)[-90:])
+    L = {k: L[k] for k in sorted(L) if k in recents or L[k].get("top")}  # un registre honnête n'efface aucun résultat
     LEDGER.parent.mkdir(exist_ok=True); json.dump(L, open(LEDGER, "w"), ensure_ascii=False, separators=(",", ":"))
     D = L.get(day, {}); print(f"{day} : {len(D.get('top', []))} top, {len(D.get('hot', []))} hot, {len(D.get('cold', []))} cold ; {n} réglés")
+    # Panne silencieuse : des matchs aujourd'hui, mais aucun pick. On le signale dans le journal de GitHub Actions.
+    try: joues = [f for f in json.load(open(ROOT / "out" / "engine3_out.json"))["fixtures"] if f["date"] == day]
+    except FileNotFoundError: joues = []
+    if joues and not D.get("top"): print(f"::warning::{len(joues)} matchs aujourd'hui et aucun pick publié : vérifier les cotes de out/feed_odds.json")
 
 if __name__ == "__main__": main()

@@ -1,6 +1,6 @@
 // ---------- Onglet Jour : Top Picks, Hot Picks, Cold Games, registre public, jumeaux historiques ----------
 const INS = EXTRA.insights || {}, DAILY = EXTRA.daily || {};
-const parisDay = (t = Date.now()) => new Date(t + 2 * 3600e3).toISOString().slice(0, 10);
+const parisDay = (t = Date.now()) => new Date(t).toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
 const SELF = (f, id) => { const h = short(f?.home || ""), a = short(f?.away || "");
   return ({ H: `${h} gagne`, D: "Match nul", A: `${a} gagne`, "1N": `${h} ou nul`, N2: `Nul ou ${a}`, "12": `${h} ou ${a}`, O25: "Plus de 2,5 buts", U25: "Moins de 2,5 buts",
     O15: "Plus de 1,5 but", O35: "Plus de 3,5 buts", U35: "Moins de 3,5 buts", BY: "Les deux marquent", BN: "Une équipe ne marque pas",
@@ -35,7 +35,7 @@ function twinsCalc(f, k, fair, T) {
 }
 function twinsBlock(f) {
   const t = twinsOf(f); if (!t) return "";
-  const fair = fairOf(f), ref = fair ? "Pinnacle sans marge" : "modèle";
+  const fair = fairOf(f), ref = fair ? `${fair.src} sans marge` : "modèle";
   return `<div class="panel"><header><h2>Jumeaux historiques</h2><span class="note">${t.n} matchs passés aux cotes de clôture les plus proches, sur ${nf(t.pool)}</span></header>
     <div class="twins"><div class="tw-bar" role="img" aria-label="Résultats des jumeaux"><i style="flex:${t.H};background:var(--h)"></i><i style="flex:${t.D};background:var(--ink3)"></i><i style="flex:${t.A};background:var(--a)"></i></div>
       <div class="tw-leg"><span><b class="num">${pct(t.H)}</b> ${esc(short(f.home))}</span><span><b class="num">${pct(t.D)}</b> nul</span><span><b class="num">${pct(t.A)}</b> ${esc(short(f.away))}</span></div></div>
@@ -49,7 +49,7 @@ function argsFor(f, id, it = {}) {
   const out = [], fair = fairOf(f), t = twinsOf(f), fn = selFn(id);
   const pm = it.pm ?? (fair && ({ H: fair.H, D: fair.D, A: fair.A, O25: fair.O25, U25: fair.U25, "1N": fair.H + fair.D, N2: fair.D + fair.A, "12": fair.H + fair.A })[id]);
   const pmod = it.pmod ?? (f.m && fn ? L90.joint(f.m.M, [fn]) : null);
-  if (pm != null) out.push(`Marché de référence (Pinnacle sans marge) : ${pct(pm, 1)}${pmod != null ? ` ; modèle Lambda : ${pct(pmod, 1)}${Math.abs(pmod - pm) < 0.03 ? ", d'accord" : pmod > pm ? `, plus optimiste de ${nf((pmod - pm) * 100, 1)} pts` : `, plus prudent de ${nf((pm - pmod) * 100, 1)} pts`}` : ""}.`);
+  if (pm != null) out.push(`Marché de référence (${it.ref || fair?.src || "Pinnacle"} sans marge) : ${pct(pm, 1)}${pmod != null ? ` ; modèle Lambda : ${pct(pmod, 1)}${Math.abs(pmod - pm) < 0.03 ? ", d'accord" : pmod > pm ? `, plus optimiste de ${nf((pmod - pm) * 100, 1)} pts` : `, plus prudent de ${nf((pm - pmod) * 100, 1)} pts`}` : ""}.`);
   if (t && fn) out.push(`Jumeaux historiques : sur les ${t.n} matchs passés les plus semblables, cette issue est passée ${pct(t.rate(fn))} du temps.`);
   if (f.lam != null && /O|U|B/.test(id)) out.push(`Buts attendus : ${nf(f.lam, 2)} pour ${short(f.home)}, ${nf(f.mu, 2)} pour ${short(f.away)}.`);
   const st = f.stats || [];
@@ -92,12 +92,28 @@ function dayRecap() {
   return { last: rows.filter(r => r.d < today).pop() || rows[rows.length - 1], rows, today };
 }
 
+// ---------- Jour sans match coté : la prochaine journée, avec les probabilités du modèle ----------
+function nextDayBlock() {
+  const today = parisDay(), later = FX.filter(f => f.date >= today && !started(f)), d = later.reduce((m, f) => (!m || f.date < m ? f.date : m), "");
+  if (!d) return `<div class="empty">Aucun match à venir dans les huit championnats.</div>`;
+  const rows = later.filter(f => f.date === d).map(f => { const i = f.ens.indexOf(Math.max(...f.ens)); return { f, i, p: f.ens[i] }; }).sort((a, b) => b.p - a.p);
+  const quand = d === today ? "aujourd'hui" : new Date(d + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  return `<div class="nextday"><p><b>Pas de match coté aujourd'hui.</b> Prochaine journée : ${quand}, ${rows.length} match${rows.length > 1 ? "s" : ""}. Voici les plus lisibles pour le modèle, en attendant les cotes.</p>
+    <ul>${rows.slice(0, S.topN).map(({ f, i, p }) => `<li><button data-open="${esc(f.key)}"><span class="nd-t"><strong>${esc(i === 0 ? short(f.home) : i === 2 ? short(f.away) : "Match nul")}</strong><span class="faint">${esc(short(f.home))} – ${esc(short(f.away))} · ${esc(LG[f.league] || "")}${f.time ? ` · ${esc(f.time)}` : ""}</span></span>
+      <span class="nd-b" role="img" aria-label="${pct(f.ens[0])} domicile, ${pct(f.ens[1])} nul, ${pct(f.ens[2])} extérieur"><i style="flex:${f.ens[0]}"></i><i style="flex:${f.ens[1]}"></i><i style="flex:${f.ens[2]}"></i></span><b class="num">${pct(p)}</b></button></li>`).join("")}</ul>
+    <p class="note">Probabilités du modèle seul, sans marché : moins précises que celles d'un jour coté.</p></div>`;
+}
+
 // ---------- Rendu ----------
 function renderDaily() {
   const today = parisDay(), D = DAILY[today], live = !D?.top?.length, all15 = live ? livePicks() : D.top, top = all15.slice(0, S.topN), hot = D?.hot || [], cold = D?.cold || [];
   const R = dayRecap(), bt = INS.backtest_top, L = R.last;
   const spot = top[0] && FXK[top[0].key] ? top[0] : null;
   const tot = R.rows.reduce((a, r) => ({ n: a.n + r.n, w: a.w + r.w }), { n: 0, w: 0 });
+  // Bilan complet du registre : réussite annoncée contre réalisée, gains pour une mise de 1 par sélection
+  const ann = R.rows.flatMap(r => r.T).reduce((a, x) => ({ n: a.n + 1, p: a.p + x.p, u: a.u + (x.won ? x.o - 1 : -1) }), { n: 0, p: 0, u: 0 });
+  const ecart = L ? Math.round((Date.parse(today) - Date.parse(L.d)) / 864e5) : 0, dernier = Object.keys(DAILY).filter(d => DAILY[d].top?.length).sort().pop();
+  const pause = ecart > 10 && dernier === L.d ? `Aucune sélection publiée depuis le ${new Date(L.d + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} : la source gratuite a cessé de fournir Pinnacle. Le registre reprend avec Bet365 sans marge, à la prochaine journée cotée.` : "";
   $("#v-daily").innerHTML = `<div class="stack">${briefBlock()}
     ${watchBlock()}
     <div class="day-head"><div><span class="eyebrow">${new Date(today + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</span><h1>Le jour en un coup d'œil</h1>
@@ -105,14 +121,14 @@ function renderDaily() {
       <div class="row"><button class="btn small" data-studio='{"tpl":"top"}'>Studio</button><button class="btn small" data-share="top" ${top.length ? "" : "disabled"}>Image du Top</button>${L ? `<button class="btn small" data-share="recap">Image du bilan</button>` : ""}</div></div>
     <div class="recap">${L ? `<div class="recap-ring">${ring(L.w / L.n, 132, "var(--good)", `${L.w}/${L.n}`)}</div>
         <div><span class="eyebrow">Bilan · ${new Date(L.d + "T12:00").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" })}</span><h2 class="recap-t">picks justes</h2>
-          <p class="muted" style="margin:4px 0 0">Résultat (1N2) : <b>${L.rw}/${L.rn}</b> · Double chance : <b>${L.dw}/${L.rn}</b>${L.cn ? ` · Combinés : <b>${L.cw}/${L.cn}</b>` : ""}${R.rows.length > 1 ? ` · Depuis l'ouverture : <b>${tot.w}/${tot.n}</b> (${pct(tot.w / tot.n)})` : ""}</p>
+          <p class="muted" style="margin:4px 0 0">Résultat (1N2) : <b>${L.rw}/${L.rn}</b> · Double chance : <b>${L.dw}/${L.rn}</b>${L.cn ? ` · Combinés : <b>${L.cw}/${L.cn}</b>` : ""}${R.rows.length > 1 ? ` · Depuis l'ouverture : <b>${tot.w}/${tot.n}</b> (${pct(tot.w / tot.n)}), ${pct(ann.p / ann.n)} annoncés, ${ann.u < 0 ? "perte" : "gain"} de ${nf(Math.abs(ann.u), 1)} mises` : ""}</p>${pause ? `<p class="note" style="margin:4px 0 0">${pause}</p>` : ""}
           <div class="recap-list">${L.T.map(x => `<span class="rc ${x.won ? "ok" : "ko"}" title="${esc(SELF(fxOf(x), x.sel))}">${esc(short(x.home))} ${x.hg}-${x.ag} ${esc(short(x.away))}</span>`).join("")}</div></div>`
       : `<div class="recap-ring">${bt ? ring(bt.hit, 132, "var(--signal)", pct(bt.hit)) : ""}</div><div><span class="eyebrow">Registre ouvert le 17 octobre 2026</span><h2 class="recap-t">Premier bilan dès les premiers résultats</h2>
           ${bt ? `<p class="muted" style="margin:4px 0 0">En attendant : la même règle rejouée sur 2025-26 (${nf(bt.n)} picks, ${bt.jours} journées) : <b>${pct(bt.hit, 1)}</b> de réussite pour ${pct(bt.p_moy, 1)} annoncés, double chance <b>${pct(bt.dc_hit, 1)}</b>, rendement aux cotes Bet365 ${sgn(bt.roi)} (± ${nf(bt.roi_ic * 100, 1)} pts : non distinguable de zéro).</p>` : ""}</div>`}</div>
     <div class="panel"><header><h2>Top Picks du jour</h2><div class="topn" role="group" aria-label="Nombre de Top Picks"><button class="btn small" data-topn="-1" aria-label="Moins">−</button><b class="num">${S.topN}</b><button class="btn small" data-topn="+1" aria-label="Plus">+</button>${[5, 8, 10, 15].map(n => `<button class="chip" data-topn="=${n}" aria-pressed="${S.topN === n}">${n}</button>`).join("")}</div></header>
-      <p class="note" style="margin:-4px 0 10px">${live ? "Calcul en direct : le registre de ce matin n'est pas encore publié" : `Figés le ${new Date(D.made).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`} · ${top.length} sur ${all15.length} disponibles · classés par probabilité</p>
-      ${top.length ? `<ol class="tp">${top.map((x, i) => pickRowDaily(x, i)).join("")}</ol>` : `<div class="empty">Aucun match coté par Pinnacle aujourd'hui.</div>`}
-      <p class="note" style="margin-top:8px">Probabilité : marché Pinnacle sans marge (Shin). Y ajouter 10 % de modèle dégrade la précision sur 2024-25 comme sur 2025-26 (labo 13). Une sélection par match, cote réelle d'au moins 1,25 chez tes bookmakers. Plus haut ne veut pas dire rentable : c'est le Hot qui parle du prix.</p></div>
+      <p class="note" style="margin:-4px 0 10px">${live ? "Calcul en direct : le registre de ce matin n'est pas encore publié" : `Figés le ${new Date(D.made).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`}${all15.length ? ` · ${top.length} sur ${all15.length} disponibles` : ""} · classés par probabilité</p>
+      ${top.length ? `<ol class="tp">${top.map((x, i) => pickRowDaily(x, i)).join("")}</ol>` : nextDayBlock()}
+      <p class="note" style="margin-top:8px">Probabilité : marché sans marge (Shin), Pinnacle ou, à défaut, Bet365. Y ajouter 10 % de modèle dégrade la précision sur 2024-25 comme sur 2025-26 (labo 13). Une sélection par match, cote réelle d'au moins 1,25 chez tes bookmakers. Plus haut ne veut pas dire rentable : c'est le Hot qui parle du prix.</p></div>
     ${combosBlock(D, all15)}
     ${marketsBlock(D)}
     ${spot ? spotlight(spot) : ""}

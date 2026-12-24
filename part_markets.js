@@ -6,7 +6,7 @@ const bttsCal = p => { const q = Math.min(0.999, Math.max(0.001, p)); return 1 /
 function mProbs(f) {
   const M = mktMatrix(f) || f.m.M, J = fn => L90.joint(M, [fn]), P = {};
   for (const k of ["H", "D", "A", "1N", "N2", "12", "O15", "O25", "O35", "U25", "U35", "BY"]) P[k] = J(selFn(k));
-  P.BY = bttsCal(P.BY); P.BN = 1 - P.BY; P.DNBH = P.H / (1 - P.D); P.DNBA = P.A / (1 - P.D); P.src = mktMatrix(f) ? "Pinnacle" : "modèle";
+  P.BY = bttsCal(P.BY); P.BN = 1 - P.BY; P.DNBH = P.H / (1 - P.D); P.DNBA = P.A / (1 - P.D); P.src = mktMatrix(f) ? fairOf(f).src : "modèle";
   return P;
 }
 // En direct : minute et score saisis, moteur live recalé sur l'avant-match

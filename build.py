@@ -16,7 +16,8 @@ extra['h2h'] = json.load(open(h2_p)) if h2_p.exists() else {}
 ins_p = B/'out/insights.json'
 extra['insights'] = json.load(open(ins_p)) if ins_p.exists() else None
 dp_p = B/'data/daily_picks.json'
-extra['daily'] = {k: v for k, v in sorted(json.load(open(dp_p)).items())[-45:]} if dp_p.exists() else {}
+_dp = sorted(json.load(open(dp_p)).items()) if dp_p.exists() else []
+extra['daily'] = {k: v for i, (k, v) in enumerate(_dp) if i >= len(_dp) - 45 or v.get('top')}  # tous les jours réglés restent visibles
 rc_p = B/'data/recent.csv'
 if rc_p.exists():  # résultats des 3 dernières semaines : règlement automatique du mode Survivant et du journal
     import csv, datetime as _dt
@@ -29,6 +30,18 @@ lab.pop('stack_coefs', None)
 lab['deep'] = {k: json.load(open(B/f'out/{k}.json')) for k in ('lab2', 'lab2b', 'lab3', 'lab4', 'lab5', 'lab6', 'lab7', 'lab8', 'lab9', 'lab10', 'lab11', 'lab12', 'lab13', 'lab14', 'lab_api', 'value_eval', 'clv') if (B/f'out/{k}.json').exists()}
 data = json.dumps(dict(pre=pre, live=live, extra=extra, lab=lab, v3=v3meta, feed=feed), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 t = open(B/'template.html').read()
+# Polices et bibliothèques embarquées (vendor/) : la page ne charge rien depuis un autre site.
+import base64
+V = B/'vendor'
+def police(famille, fichier, graisse, style='normal'):
+    b = base64.b64encode((V/'fonts'/fichier).read_bytes()).decode()
+    return f"@font-face{{font-family:'{famille}';font-style:{style};font-weight:{graisse};font-display:swap;src:url(data:font/woff2;base64,{b}) format('woff2')}}"
+polices = ''.join([police('Unbounded', f'unbounded-latin-{w}-normal.woff2', w) for w in (400, 500, 700)]
+    + [police('IBM Plex Sans', f'ibm-plex-sans-latin-{w}-normal.woff2', w) for w in (400, 500, 600)]
+    + [police('IBM Plex Sans', 'ibm-plex-sans-latin-400-italic.woff2', 400, 'italic')])
+three, jszip = (V/'three-r128.min.js').read_text(encoding='utf-8'), (V/'jszip-3.10.1.min.js').read_text(encoding='utf-8')
+assert '</script' not in three + jszip
+t = t.replace('/*__POLICES__*/', polices).replace('/*__THREE__*/', three).replace('/*__JSZIP__*/', jszip)
 t = t.replace('/*__DATA__*/null', data).replace('/*__CORE__*/', open(B/'core.js').read()).replace('/*__APP__*/', open(B/'app_full.js').read())
 open(B/'lambda-90.html', 'w').write(t)
 print(len(t)//1024, 'KB')

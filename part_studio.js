@@ -4,6 +4,8 @@ const ST_FMT = { short: { w: 1080, h: 1920, lab: "Short · Reel · TikTok · Sto
 const ST_TPL = { top: "Top du jour", combos: "Combinés du jour", recap: "Bilan de la veille", match: "Avant-match", h2h: "Face-à-face", hotcold: "Hot & Cold", survivor: "Survivant", season: "Saison simulée", proof: "Nos probabilités tiennent", value: "Le prix des bookmakers" };
 let ST_DUR = 3.8;
 S.studio = Object.assign({ tpl: "top", fmt: "short", match: null, lg: "fr.1", theme: "nuit", dur: 3.8, hook: "", handle: "" }, ls.get("studio", {}));
+// Jour sans match coté : l'atelier s'ouvre sur l'avant-match le plus proche plutôt que sur un « Top 0 ».
+if (S.studio.tpl === "top" && !stDayTop().length) S.studio.tpl = "match";
 ST_DUR = Math.max(2, Math.min(8, +S.studio.dur || 3.8));
 const STX = { t0: 0, playing: false, raf: 0, rec: null, slide: 0 };
 const C_ = { glow: "159,231,245", markInk: "#06212A", bg0: "#0b1426", bg1: "#070b14", ink: "#E9EEFB", ink2: "#A6B1CC", ink3: "#7C88A8", sig: "#9FE7F5", good: "#3DDC97", warn: "#FFC857", bad: "#FF6B6B", h: "#2399B3", a: "#C4732A", d: "#8569D1", line: "rgba(43,58,93,.9)", card: "rgba(18,27,48,.88)" };
@@ -363,7 +365,8 @@ async function stSave(blob, name) {
 const stName = ext => `lambda90-${S.studio.tpl}-${S.studio.fmt}-${parisDay()}.${ext}`;
 function stFull(i) { const f = ST_FMT[S.studio.fmt], c = document.createElement("canvas"); c.width = f.w; c.height = f.h; stDrawFrame(c, STX.T, i * ST_DUR + ST_DUR - 0.01, 1); return c; }
 let JSZIP_P = null;
-function loadZip() { return JSZIP_P ??= new Promise((ok, ko) => { if (window.JSZip) return ok(window.JSZip); const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"; s.onload = () => ok(window.JSZip); s.onerror = () => { JSZIP_P = null; ko(); }; document.head.append(s); }); }
+// JSZip est embarqué en texte et n'est évalué qu'au premier export : aucune requête réseau.
+function loadZip() { return JSZIP_P ??= new Promise((ok, ko) => { if (window.JSZip) return ok(window.JSZip); const s = document.createElement("script"); s.textContent = document.getElementById("jszip-src").textContent; document.head.append(s); if (window.JSZip) ok(window.JSZip); else { JSZIP_P = null; ko(new Error("JSZip indisponible")); } }); }
 const toBlob = c => new Promise(r => c.toBlob(r, "image/png"));
 async function stAction(a) {
   const T = STX.T; if (!T || T.empty) return; await document.fonts?.ready;

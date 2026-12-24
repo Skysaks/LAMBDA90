@@ -3,9 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lambda 90</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>/*__POLICES__*/</style>
 <style>
 /* Concept : salle de contrôle de nuit de match. Une bande de probabilité domine chaque vue ; tout le reste est instrumentation sobre. */
 :root{
@@ -21,7 +19,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{background:var(--void);color:var(--ink)}
+html,body{margin:0;background:var(--void);color:var(--ink)}
 body{font:15px/1.5 var(--f-body);-webkit-font-smoothing:antialiased;
   background:radial-gradient(1200px 500px at 70% -200px, rgba(35,153,179,.16), transparent 70%),
              radial-gradient(900px 400px at -10% 10%, rgba(133,105,209,.10), transparent 70%), var(--void);
@@ -45,7 +43,7 @@ button{cursor:pointer}
 .tabs::-webkit-scrollbar{display:none}
 .tab{border:0;background:none;color:var(--ink2);padding:8px 12px;border-radius:8px;white-space:nowrap;font-weight:500}
 .tab:hover{color:var(--ink);background:var(--panel2)}
-.tab[aria-selected="true"]{color:var(--ink);background:var(--panel2);box-shadow:inset 0 -2px 0 var(--signal)}
+.tab[aria-current="page"]{color:var(--ink);background:var(--panel2);box-shadow:inset 0 -2px 0 var(--signal)}
 .mode{display:flex;border:1px solid var(--line2);border-radius:999px;padding:3px}
 .mode button{border:0;background:none;color:var(--ink2);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600}
 .mode button[aria-pressed="true"]{background:var(--signal);color:var(--signal-ink)}
@@ -85,7 +83,7 @@ p{margin:0}
 .pill.ghost{border:1px solid var(--line2);color:var(--ink2)}
 .key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .key.h{background:var(--h)} .key.d{background:var(--d)} .key.a{background:var(--a)}
-input[type=number],input[type=text],select,textarea{background:var(--void);border:1px solid var(--line2);border-radius:7px;padding:6px 9px;min-width:0}
+input:not([type]),input[type=number],input[type=text],input[type=search],select,textarea{color:var(--ink);background:var(--void);border:1px solid var(--line2);border-radius:7px;padding:6px 9px;min-width:0}
 input[type=number]{width:84px}
 textarea{width:100%;min-height:120px;font-size:13px}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink2)}
@@ -296,6 +294,10 @@ td.num,th.num,.r.num{white-space:nowrap}
 .recap-t{font:600 clamp(24px,3.4vw,38px)/1.1 var(--f-display);margin:4px 0 0}
 .recap-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.rc{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
 .rc.ok{border-color:rgba(61,220,151,.5);color:var(--good)}.rc.ko{border-color:rgba(255,107,107,.45);color:var(--bad)}
+.nextday p{margin:0 0 10px;color:var(--ink2)}.nextday p b{color:var(--ink)}.nextday ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.nextday li button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 180px 56px;gap:14px;align-items:center;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink)}.nextday li button:hover{border-color:var(--line2)}
+.nd-t{display:grid;min-width:0}.nd-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.nd-b{display:flex;gap:2px;height:8px}.nd-b i{border-radius:3px;background:var(--line2)}.nd-b i:first-child{background:var(--signal)}.nd-b i:last-child{background:var(--warn)}.nextday .num{text-align:right;font-size:17px}
+@media(max-width:640px){.nextday li button{grid-template-columns:minmax(0,1fr) 52px}.nd-b{grid-column:1/-1;order:3}}
 .tp{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .tp-row{display:grid;grid-template-columns:56px 1fr auto auto auto;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
 .tp-rank{font:500 40px/1 var(--f-display);color:transparent;-webkit-text-stroke:1.4px var(--good);text-align:center}
@@ -429,7 +431,8 @@ table.board tr.me td{background:rgba(159,231,245,.07)}
 </footer>
 <div class="tip" id="tip" hidden></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>/*__THREE__*/</script>
+<script type="text/plain" id="jszip-src">/*__JSZIP__*/</script>
 <script>const DATA = /*__DATA__*/null;</script>
 <script>/*__CORE__*/</script>
 <script>

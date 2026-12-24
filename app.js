@@ -840,7 +840,7 @@ function render() {
   document.body.classList.toggle("fan", S.mode === "fan");
   if (S.mode === "fan" && ["value", "bank", "ladder", "tools", "survivor"].includes(S.tab)) S.tab = "daily";
   if (S.tab === "fan") S.fan.joinCode = S.fan.joinCode || "";
-  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.menu ? (NAV_GROUPS[t.dataset.menu] || []).some(x => x[0] === S.tab) : t.dataset.tab === S.tab));
+  document.querySelectorAll(".tab").forEach(t => { const ici = t.dataset.menu ? (NAV_GROUPS[t.dataset.menu] || []).some(x => x[0] === S.tab) : t.dataset.tab === S.tab; ici ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current"); });
   document.querySelectorAll(".mode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === S.mode));
   for (const v of VIEWS) $("#v-" + v).hidden = v !== S.tab;
   renderNotice();

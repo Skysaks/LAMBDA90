@@ -60,6 +60,7 @@ Données : 4 369 matchs avec Pinnacle et Bet365 à l'ouverture et à la clôture
 | Jouer Bet365 au-dessus du prix Pinnacle | 244 paris, ROI +13,8 % (IC −9,6 à +36,1 %) ; à la clôture −3,0 % | Non prouvé |
 
 | Picks du jour (règle Top, rejouée sur 2025-26, 614 picks) | 60,6 % réussis pour 57,2 % annoncés ; rendement +1,2 % ± 6,8 pts aux cotes Bet365 | Calibré ; registre figé chaque matin depuis le 17 oct. 2026 |
+| Référence de secours sans Pinnacle : Bet365 sans marge (Shin), 4 373 matchs d'août 2024 à janvier 2026 | +0,13 ‰ de RPS face à Pinnacle (IC −0,02 à +0,28 ‰) ; favori juste 52,7 % contre 52,8 % | Adoptée quand Pinnacle manque (24 déc. 2026) |
 
 ## Tests en cours (GitHub Actions)
 

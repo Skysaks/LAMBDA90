@@ -5,6 +5,7 @@ Fusion dans out/feed_odds.json au format The Odds API : ajout du bookmaker « Be
 import io, json, sys, time, urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).parent)); from names import best_pair
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
@@ -26,7 +27,7 @@ def load_fixtures():
 def kickoff(r):
     d = datetime.strptime(str(r["Date"]), "%d/%m/%Y"); t = str(r.get("Time") or "15:00")
     hh, mm = (t.split(":") + ["0"])[:2]
-    return (d.replace(hour=int(hh), minute=int(mm)) - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:00Z")  # heure britannique (été) -> UTC, approximatif
+    return d.replace(hour=int(hh), minute=int(mm), tzinfo=ZoneInfo("Europe/London")).astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:00Z")
 
 def num(x):
     try: x = float(x)

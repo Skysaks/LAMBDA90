@@ -117,11 +117,12 @@ function b3Events(el) {
 // ---------- Vue 1 : relief de la valeur (meilleure cote de tes bookmakers face au prix juste Pinnacle) ----------
 const B3_SEL = ["H", "D", "A", "O25", "U25"];
 function fairOf(f) {
-  const books = S.odds[f.key] || {}, sh = Object.keys(books).find(isSharp);
+  // Pinnacle d'abord ; sinon Bet365 (labo : écart de RPS non distinguable sur 4 373 matchs)
+  const books = S.odds[f.key] || {}, sh = Object.keys(books).find(isSharp) || Object.keys(books).find(b => /^bet365$/i.test(b));
   if (!sh) return null;
   const p1 = bookProbs(books[sh], "1X2"), p2 = bookProbs(books[sh], "OU25");
   if (!p1) return null;
-  return { H: p1[0], D: p1[1], A: p1[2], O25: p2?.[0], U25: p2?.[1] };
+  return { H: p1[0], D: p1[1], A: p1[2], O25: p2?.[0], U25: p2?.[1], src: isSharp(sh) ? "Pinnacle" : "Bet365" };
 }
 function bestMine(f, k, okBook = bookOK) {
   let o = 0, book = null; for (const [b, v] of Object.entries(S.odds[f.key] || {})) { if (!okBook(b)) continue; if (v[k] > o) { o = v[k]; book = b; } }

@@ -6,6 +6,8 @@ Plateforme indépendante de probabilités football pour les fans et les parieurs
 
 ![Lambda 90 sur ordinateur et téléphone](docs/captures/carte-sociale.png)
 
+**24 décembre 2026.** Le registre du matin est resté vide du 26 octobre au 24 décembre : la source gratuite ne fournit plus Pinnacle, que le calcul exigeait. Il reprend avec Bet365 sans marge quand Pinnacle manque (écart de précision non distinguable sur 4 373 matchs), la source est écrite sur chaque sélection, un jour de match sans sélection déclenche une alerte et aucun résultat réglé n'est plus effacé. Bilan des 65 sélections publiées du 17 au 25 octobre : 36 justes (55 %, 59 % annoncés), perte de 6,1 mises. Un jour sans match coté, l'accueil montre la prochaine journée. La page ne charge plus rien depuis un autre site : polices, three.js et JSZip sont embarqués (`vendor/`).
+
 Principe : chaque chiffre affiché est mesuré hors échantillon, et la plateforme dit quand le marché a raison contre elle. Le moteur, ses tests et leurs résultats sont détaillés dans [MOTEUR.md](MOTEUR.md).
 
 ## Ce que contient la page
@@ -30,7 +32,7 @@ Navigation : Jour, Radar, Match, Saison, menus Paris (Value, Objectif ×2, Outil
 ## Le moteur en bref
 
 - Dixon-Coles pondéré dans le temps sur les buts et sur les tirs cadrés, pi-ratings, empilement logistique appris sur les seules saisons passées ; fourchette d'incertitude par match.
-- RPS hors échantillon 2025-26 : 0,2015 pour le moteur, 0,1981 pour le marché. La probabilité des picks est le marché Pinnacle sans marge (Shin) : y mêler du modèle dégrade la précision (labo 13).
+- RPS hors échantillon 2025-26 : 0,2015 pour le moteur, 0,1981 pour le marché. La probabilité des picks est le marché sans marge (Shin) : Pinnacle, ou Bet365 quand Pinnacle manque : y mêler du modèle dégrade la précision (labo 13).
 - Labo 13 : rétro-ingénierie des prix des bookmakers (structure et répartition des marges, surcoût français, qui copie qui, retard sur Pinnacle, piège des outsiders face aux clubs populaires).
 - Testés et rejetés, entre autres : xG, valeur du onze, enjeux, Elo, gradient boosting, ensemble multi-horizon, corners dans le moteur, constantes par championnat, moyennes brutes de corners, fatigue (repos court) et face-à-face au-delà du marché (labo 14). Détail et chiffres : [MOTEUR.md](MOTEUR.md).
 
